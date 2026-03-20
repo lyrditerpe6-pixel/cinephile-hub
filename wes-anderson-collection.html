@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>韦斯·安德森的对称美学 - CINEPHILE HUB</title>
+    <style>
+        @font-face {
+            font-family: 'OPPO Sans';
+            src: url('fonts/OPPO Sans 4.0.ttf') format('truetype');
+            font-weight: 100 900;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: #0a0a0a;
+            --bg-tertiary: #141414;
+            --text-primary: #ffffff;
+            --text-secondary: #86868b;
+            --text-tertiary: #6e6e73;
+            --accent: #f5f5f7;
+            --border: #1d1d1f;
+            --font: 'OPPO Sans', -apple-system, sans-serif;
+            --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
+            --apple-ease-fast: cubic-bezier(0.25, 1, 0.5, 1);
+            --apple-ease-slow: cubic-bezier(0.1, 1, 0.4, 1);
+        }
+        
+        /* 页面加载动画 */
+        body {
+            animation: pageFadeIn 0.8s var(--apple-ease) forwards;
+        }
+        
+        @keyframes pageFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: var(--font);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.47059;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* 导航 */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 9999;
+            padding: 0 48px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: transparent;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .nav-logo {
+            font-size: 16px;
+            font-weight: 300;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            text-decoration: none;
+            opacity: 0.9;
+            transition: opacity 0.3s var(--apple-ease);
+        }
+        
+        .nav-logo:hover {
+            opacity: 1;
+        }
+        
+        .nav-back {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s var(--apple-ease);
+        }
+        
+        .nav-back:hover {
+            color: var(--text-primary);
+        }
+        
+        .nav-back svg {
+            width: 20px;
+            height: 20px;
+        }
+        
+        /* Hero */
+        .hero {
+            position: relative;
+            height: 70vh;
+            min-height: 500px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/inside_llewyn_davis.jpg');
+            background-size: cover;
+            background-position: center;
+            will-change: transform;
+            transform: translateY(0);
+            transition: transform 0.1s linear;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(0,0,0,0.3) 0%,
+                rgba(0,0,0,0.6) 70%,
+                var(--bg-primary) 100%
+            );
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 800px;
+            padding: 0 24px;
+        }
+        
+        .hero-tag {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s var(--apple-ease) 0.2s forwards;
+        }
+        
+        .hero-title {
+            font-size: clamp(32px, 5vw, 56px);
+            font-weight: 100;
+            letter-spacing: 4px;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s var(--apple-ease) 0.3s forwards;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(16px, 2vw, 20px);
+            font-weight: 300;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s var(--apple-ease) 0.4s forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 内容区 */
+        .section {
+            padding: 100px 48px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            margin-bottom: 60px;
+            text-align: center;
+        }
+        
+        .section-title-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        
+        .section-title-en {
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+        
+        .section-title-cn {
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 4px;
+        }
+        
+        .section-intro {
+            font-size: 16px;
+            font-weight: 300;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* 导演介绍 */
+        .director-section {
+            padding: 80px 48px;
+            background: var(--bg-secondary);
+        }
+        
+        .director-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .director-image {
+            border-radius: 12px;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: opacity 0.8s var(--apple-ease), transform 0.8s var(--apple-ease);
+        }
+        
+        .director-image.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .director-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            aspect-ratio: 4/5;
+        }
+        
+        .director-text {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: opacity 0.8s var(--apple-ease), transform 0.8s var(--apple-ease);
+        }
+        
+        .director-text.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .director-text h2 {
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+        }
+        
+        .director-text p {
+            font-size: 16px;
+            font-weight: 300;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        /* 美学特点 */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+        }
+        
+        .feature-card {
+            padding: 40px 32px;
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s var(--apple-ease), transform 0.6s var(--apple-ease);
+        }
+        
+        .feature-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .feature-card:nth-child(1) { transition-delay: 0.1s; }
+        .feature-card:nth-child(2) { transition-delay: 0.2s; }
+        .feature-card:nth-child(3) { transition-delay: 0.3s; }
+        
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 24px;
+        }
+        
+        .feature-card h3 {
+            font-size: 20px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+        
+        .feature-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        
+        /* 电影时间线 */
+        .timeline-section {
+            padding: 100px 48px;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: var(--border);
+        }
+        
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-bottom: 60px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s var(--apple-ease), transform 0.6s var(--apple-ease);
+        }
+        
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .timeline-item:nth-child(odd) {
+            justify-content: flex-start;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 12px;
+            background: var(--text-primary);
+            border-radius: 50%;
+            top: 0;
+        }
+        
+        .timeline-content {
+            width: 45%;
+            padding: 32px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: auto;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+        }
+        
+        .timeline-year {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+        
+        .timeline-title {
+            font-size: 20px;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+        }
+        
+        .timeline-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        
+        /* 对称示例 */
+        .symmetry-showcase {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 60px;
+        }
+        
+        .symmetry-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.6s var(--apple-ease), transform 0.6s var(--apple-ease);
+        }
+        
+        .symmetry-item.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .symmetry-item:nth-child(1) { transition-delay: 0.1s; }
+        .symmetry-item:nth-child(2) { transition-delay: 0.2s; }
+        
+        .symmetry-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            aspect-ratio: 16/9;
+            transition: transform 0.6s var(--apple-ease);
+        }
+        
+        .symmetry-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .symmetry-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 24px;
+            background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.9) 100%);
+        }
+        
+        .symmetry-title {
+            font-size: 18px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        
+        .symmetry-year {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        
+        /* 页脚 */
+        .footer {
+            padding: 60px 48px;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-tertiary);
+        }
+        
+        /* 响应式 */
+        @media (max-width: 1024px) {
+            .director-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item,
+            .timeline-item:nth-child(odd) {
+                justify-content: flex-start;
+                padding-left: 50px;
+            }
+            
+            .timeline-item::after {
+                left: 20px;
+            }
+            
+            .timeline-content,
+            .timeline-item:nth-child(odd) .timeline-content {
+                width: 100%;
+                margin: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav {
+                padding: 0 24px;
+            }
+            
+            .section {
+                padding: 60px 24px;
+            }
+            
+            .director-section {
+                padding: 60px 24px;
+            }
+            
+            .symmetry-showcase {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航 -->
+    <nav class="nav">
+        <a href="index.html" class="nav-logo">CINEPHILE</a>
+        <a href="index.html" class="nav-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            返回
+        </a>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-tag">作者导演专题</span>
+            <h1 class="hero-title">韦斯·安德森的对称美学</h1>
+            <p class="hero-subtitle">从《布达佩斯大饭店》到《小行星城》，探索韦斯·安德森标志性的视觉风格与叙事美学。</p>
+        </div>
+    </section>
+
+    <!-- 导演介绍 -->
+    <section class="director-section">
+        <div class="director-content">
+            <div class="director-image" id="directorImage">
+                <img src="images/inside_llewyn_davis.jpg" alt="韦斯·安德森">
+            </div>
+            <div class="director-text" id="directorText">
+                <h2>对称的诗人</h2>
+                <p>韦斯·安德森（Wes Anderson），1969 年出生于美国德克萨斯州，是当代最具辨识度的导演之一。他的作品以精确的对称构图、复古的配色方案、独特的叙事结构而闻名。</p>
+                <p>从《瓶装火箭》到《小行星城》，安德森创造了一个个充满童趣却又暗含忧郁的奇幻世界。他的每一帧画面都如同一幅精心绘制的插画，每一处细节都经过精确计算。</p>
+                <p>对称构图不仅是安德森的视觉签名，更是他表达秩序与混乱、完美与缺憾之间张力的方式。在他的镜头下，对称不是僵硬的规则，而是一种诗意的节奏。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 美学特点 -->
+    <section class="section">
+        <div class="section-header">
+            <div class="section-title-row">
+                <h2 class="section-title-cn">美学密码</h2>
+                <span class="section-title-en">Aesthetic Code</span>
+            </div>
+            <p class="section-intro">韦斯·安德森的视觉语言由多个标志性元素构成，这些元素共同创造了他独特的电影世界。</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card" id="feature1">
+                <div class="feature-icon">◼️</div>
+                <h3>中心对称构图</h3>
+                <p>安德森偏爱将主体置于画面正中心，创造完美的左右对称。这种构图方式赋予画面一种舞台感，仿佛每个场景都是一场精心编排的表演。</p>
+            </div>
+            <div class="feature-card" id="feature2">
+                <div class="feature-icon">🎨</div>
+                <h3>高饱和配色</h3>
+                <p>从《布达佩斯大饭店》的粉紫色调到《月升王国》的暖黄色调，安德森的电影拥有独特的色彩美学。每种颜色都经过精心选择，服务于情感和主题。</p>
+            </div>
+            <div class="feature-card" id="feature3">
+                <div class="feature-icon">📐</div>
+                <h3>平面化调度</h3>
+                <p>安德森常使用正面视角和平面化的场景调度，减少景深变化，创造类似绘本或舞台剧的视觉效果。这种风格强化了故事的寓言性质。</p>
+            </div>
+        </div>
+        
+        <!-- 对称示例 -->
+        <div class="symmetry-showcase">
+            <div class="symmetry-item" id="symmetry1">
+                <img src="images/inside_llewyn_davis.jpg" alt="醉乡民谣">
+                <div class="symmetry-overlay">
+                    <h3 class="symmetry-title">《醉乡民谣》</h3>
+                    <p class="symmetry-year">2013 · 民谣诗人的纽约冬日</p>
+                </div>
+            </div>
+            <div class="symmetry-item" id="symmetry2">
+                <img src="images/french_new_wave.jpg" alt="法兰西特派">
+                <div class="symmetry-overlay">
+                    <h3 class="symmetry-title">《法兰西特派》</h3>
+                    <p class="symmetry-year">2021 · 写给新闻业的情书</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 电影时间线 -->
+    <section class="timeline-section">
+        <div class="section-header">
+            <div class="section-title-row">
+                <h2 class="section-title-cn">作品年表</h2>
+                <span class="section-title-en">Filmography</span>
+            </div>
+            <p class="section-intro">从独立小品到史诗巨制，韦斯·安德森的创作轨迹。</p>
+        </div>
+        
+        <div class="timeline">
+            <div class="timeline-item" id="timeline1">
+                <div class="timeline-content">
+                    <p class="timeline-year">1996</p>
+                    <h3 class="timeline-title">《瓶装火箭》</h3>
+                    <p class="timeline-desc">安德森的长片处女作，讲述三个朋友策划抢劫的荒诞故事。黑白与彩色的交替使用，展现了导演早期的实验精神。</p>
+                </div>
+            </div>
+            <div class="timeline-item" id="timeline2">
+                <div class="timeline-content">
+                    <p class="timeline-year">2001</p>
+                    <h3 class="timeline-title">《天才一族》</h3>
+                    <p class="timeline-desc">一个 dysfunctional 家庭的重聚故事。影片确立了安德森的视觉风格，并获得奥斯卡最佳原创剧本提名。</p>
+                </div>
+            </div>
+            <div class="timeline-item" id="timeline3">
+                <div class="timeline-content">
+                    <p class="timeline-year">2009</p>
+                    <h3 class="timeline-title">《了不起的狐狸爸爸》</h3>
+                    <p class="timeline-desc">安德森的首部定格动画长片，改编自罗尔德·达尔的同名儿童书。影片获得奥斯卡最佳动画长片提名。</p>
+                </div>
+            </div>
+            <div class="timeline-item" id="timeline4">
+                <div class="timeline-content">
+                    <p class="timeline-year">2014</p>
+                    <h3 class="timeline-title">《布达佩斯大饭店》</h3>
+                    <p class="timeline-desc">安德森最成功的作品，讲述一位传奇酒店管家的冒险故事。影片获得 9 项奥斯卡提名，赢得 4 项大奖。</p>
+                </div>
+            </div>
+            <div class="timeline-item" id="timeline5">
+                <div class="timeline-content">
+                    <p class="timeline-year">2018</p>
+                    <h3 class="timeline-title">《犬之岛》</h3>
+                    <p class="timeline-desc">第二部定格动画，背景设定在未来的日本。影片探讨了忠诚、友谊和政治寓言。</p>
+                </div>
+            </div>
+            <div class="timeline-item" id="timeline6">
+                <div class="timeline-content">
+                    <p class="timeline-year">2021</p>
+                    <h3 class="timeline-title">《法兰西特派》</h3>
+                    <p class="timeline-desc">一封写给新闻业的情书，由多个相互关联的故事组成。影片是安德森最复杂、最野心的作品之一。</p>
+                </div>
+            </div>
+            <div class="timeline-item" id="timeline7">
+                <div class="timeline-content">
+                    <p class="timeline-year">2023</p>
+                    <h3 class="timeline-title">《小行星城》</h3>
+                    <p class="timeline-desc">背景设定在 1950 年代美国西南部沙漠小镇，探讨艺术、 grief 和人类连接。影片延续安德森的标志性风格。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>© 2024 CINEPHILE HUB · 本站仅供学习交流</p>
+    </footer>
+
+    <script>
+        // Hero 视差效果
+        const heroBg = document.getElementById('heroBg');
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            if (scrolled < window.innerHeight && heroBg) {
+                heroBg.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+
+        // 滚动动画
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // 观察所有需要动画的元素
+        document.querySelectorAll('.director-image, .director-text, .feature-card, .timeline-item, .symmetry-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 图片加载渐入效果
+        document.querySelectorAll('img').forEach(img => {
+            if (img.complete) {
+                img.classList.add('loaded');
+            } else {
+                img.addEventListener('load', () => img.classList.add('loaded'));
+            }
+        });
+    </script>
+</body>
+</html>

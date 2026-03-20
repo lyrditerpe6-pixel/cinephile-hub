@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黑白影像的诗意 - CINEPHILE HUB</title>
+    <style>
+        @font-face {
+            font-family: 'OPPO Sans';
+            src: url('fonts/OPPO Sans 4.0.ttf') format('truetype');
+            font-weight: 100 900;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: #0a0a0a;
+            --bg-tertiary: #141414;
+            --text-primary: #ffffff;
+            --text-secondary: #86868b;
+            --text-tertiary: #6e6e73;
+            --accent: #f5f5f7;
+            --border: #1d1d1f;
+            --font: 'OPPO Sans', -apple-system, sans-serif;
+            --font-display: 'OPPO Sans', sans-serif;
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: var(--font);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.47059;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 9999;
+            padding: 0 48px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .nav-logo {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+        
+        .nav-back {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .nav-back:hover {
+            color: var(--text-primary);
+        }
+        
+        .banner {
+            padding: 160px 48px 60px;
+            text-align: center;
+            background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+        }
+        
+        .banner-eyebrow {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+        
+        .banner-title {
+            font-size: 56px;
+            font-weight: 700;
+            font-family: var(--font-display);
+            line-height: 1.1;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #fff 0%, #888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .banner-subtitle {
+            font-size: 20px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 24px;
+        }
+        
+        .banner-meta {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            font-size: 14px;
+            color: var(--text-tertiary);
+        }
+        
+        .content {
+            padding: 60px 48px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .intro {
+            font-size: 17px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto 80px;
+            text-align: center;
+        }
+        
+        .films-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 32px 24px;
+        }
+        
+        .film-card {
+            position: relative;
+        }
+        
+        .film-poster {
+            position: relative;
+            aspect-ratio: 2/3;
+            overflow: hidden;
+            border-radius: 8px;
+            background: var(--bg-tertiary);
+            margin-bottom: 16px;
+        }
+        
+        .film-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s var(--ease-out);
+            filter: grayscale(100%);
+        }
+        
+        .film-card:hover .film-poster img {
+            transform: scale(1.05);
+            filter: grayscale(0%);
+        }
+        
+        .film-rank {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.8);
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .film-info {
+            text-align: left;
+        }
+        
+        .film-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--text-primary);
+        }
+        
+        .film-director {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 2px;
+        }
+        
+        .film-year {
+            font-size: 13px;
+            color: var(--text-tertiary);
+        }
+        
+        /* 观影渠道部分 */
+        .viewing-channels {
+            margin-top: 100px;
+            padding-top: 60px;
+            border-top: 1px solid var(--border);
+        }
+        
+        .viewing-channels h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        
+        .viewing-channels .subtitle {
+            text-align: center;
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .channels-section {
+            margin-bottom: 60px;
+        }
+        
+        .channels-section h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .channels-section h3::before {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 20px;
+            background: var(--text-primary);
+        }
+        
+        .channels-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        
+        .channel-card {
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            padding: 24px;
+            text-decoration: none;
+            transition: all 0.3s var(--ease-out);
+            border: 1px solid var(--border);
+            display: block;
+        }
+        
+        .channel-card:hover {
+            background: var(--bg-secondary);
+            border-color: var(--text-tertiary);
+            transform: translateY(-4px);
+        }
+        
+        .channel-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+        
+        .channel-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+        
+        .channel-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+        }
+        
+        .channel-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            font-size: 12px;
+            color: var(--text-tertiary);
+        }
+        
+        .channel-price {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        
+        footer {
+            padding: 60px 48px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            margin-top: 100px;
+        }
+        
+        footer p {
+            font-size: 13px;
+            color: var(--text-tertiary);
+        }
+        
+        @media (max-width: 1200px) {
+            .films-grid { grid-template-columns: repeat(4, 1fr); }
+            .channels-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        
+        @media (max-width: 768px) {
+            .banner { padding: 160px 24px 60px; }
+            .content { padding: 60px 24px; }
+            .films-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+            .channels-grid { grid-template-columns: repeat(2, 1fr); }
+            .banner-title { font-size: 36px; }
+        }
+        
+        @media (max-width: 480px) {
+            .films-grid { grid-template-columns: 1fr; }
+            .channels-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <a href="index.html" class="nav-logo">CINEPHILE</a>
+        <a href="index.html#collections" class="nav-back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            返回
+        </a>
+    </nav>
+
+    <section class="banner">
+        <p class="banner-eyebrow">专题策划</p>
+        <h1 class="banner-title">黑白影像的诗意</h1>
+        <p class="banner-subtitle">探索光影对比如何讲述最动人的故事</p>
+        <div class="banner-meta">
+            <span>20 部影片</span>
+            <span>1926-2023</span>
+            <span>跨越百年</span>
+        </div>
+    </section>
+
+    <main class="content">
+        <p class="intro">
+            在彩色电影成为主流的今天，黑白电影依然拥有独特的魅力。去除色彩的干扰后，观众被迫专注于光影、构图、表演和叙事。黑白不是限制，而是一种选择——一种强调对比、纹理和情感的美学选择。从默片时代的《大都会》到现代的《利益区域》，黑白电影始终是电影艺术中最纯粹的表达形式。
+        </p>
+
+        <div class="films-grid">
+            <article class="film-card">
+                <div class="film-poster">
+                    <div class="film-rank">1</div>
+                    <img src="images/metropolis_bw.jpg" alt="大都会">
+                </div>
+                <div class="film-info">
+                    <h3 class="film-title">大都会</h3>
+                    <p class="film-director">弗里茨·朗</p>
+                    <p class="film-year">1927</p>
+                </div>
+            </article>
+
+            <article class="film-card">
+                <div class="film-poster">
+                    <div class="film-rank">2</div>
+                    <img src="images/citizen_kane_bw.jpg" alt="公民凯恩">
+                </div>
+                <div class="film-info">
+                    <h3 class="film-title">公民凯恩</h3>
+                    <p class="film-director">奥森·威尔斯</p>
+                    <p class="film-year">1941</p>
+                </div>
+            </article>
+
+            <article class="film-card">
+                <div class="film-poster">
+                    <div class="film-rank">3</div>
+                    <img src="images/seven_samurai_bw.jpg" alt="七武士">
+                </div>
+                <div class="film-info">
+                    <h3 class="film-title">七武士</h3>
+                    <p class="film-director">黑泽明</p>
+                    <p class="film-year">1954</p>
+                </div>
+            </article>
+
+            <article class="film-card">
+                <div class="film-poster">
+                    <div class="film-rank">4</div>
+                    <img src="images/400_blows_bw.jpg" alt="四百击">
+                </div>
+                <div class="film-info">
+                    <h3 class="film-title">四百击</h3>
+                    <p class="film-director">弗朗索瓦·特吕弗</p>
+                    <p class="film-year">1959</p>
+                </div>
+            </article>
+
+            <article class="film-card">
+                <div class="film-poster">
+                    <div class="film-rank">5</div>
+                    <img src="images/breathless_bw.jpg" alt="精疲力尽">
+                </div>
+                <div class="film-info">
+                    <h3 class="film-title">精疲力尽</h3>
+                    <p class="film-director">让 - 吕克·戈达尔</p>
+                    <p class="film-year">1960</p>
+                </div>
+            </article>
+
+            <article class="film-card">
+                <div class="film-poster">
+                    <div class="film-rank">6</div>
+                    <img src="images/8half_bw.jpg" alt="八部半">
+                </div>
+                <div class="film-info">
+                    <h3 class="film-title">八部半</h3>
+                    <p class="film-director">费德里科·费里尼</p>
+                    <p class="film-year">1963</p>
+                </div>
+            </article>
+
+            <article class="film-card">
+                <div class="film-poster">
+                    <div class="film-rank">7</div>
+                    <img src="images/persona_bw.jpg" alt="假面">
+                </div>
+                <div class="film-info">
+                    <h3 class="film-title">假面</h3>
+                    <p class="film-director">英格玛·伯格曼</p>
+                    <p class="film-year">1966</p>
+                </div>
+            </article>
+
+            <article class="film-card">
+                <div class="film-poster">
+                    <div class="film-rank">8</div>
+                    <img src="images/stalker_bw.jpg" alt="潜行者">
+                </div>
+                <div class="film-info">
+                    <h3 class="film-title">潜行者</h3>
+                    <p class="film-director">安德烈·塔可夫斯基</p>
+                    <p class="film-year">1979</p>
+                </div>
+            </article>
+
+            <article class="film-card">
+                <div class="film-poster">
+                    <div class="film-rank">9</div>
+                    <img src="images/raging_bull_bw.jpg" alt="愤怒的公牛">
+                </div>
+                <div class="film-info">
+                    <h3 class="film-title">愤怒的公牛</h3>
+                    <p class="film-director">马丁·斯科塞斯</p>
+                    <p class="film-year">1980</p>
+                </div>
+            </article>
+
+            <article class="film-card">
+                <div class="film-poster">
+                    <div class="film-rank">10</div>
+                    <img src="images/schindlers_list_bw.jpg" alt="辛德勒的名单">
+                </div>
+                <div class="film-info">
+                    <h3 class="film-title">辛德勒的名单</h3>
+                    <p class="film-director">史蒂文·斯皮尔伯格</p>
+                    <p class="film-year">1993</p>
+                </div>
+            </article>
+
+            <article class="film-card">
+                <div class="film-poster">
+                    <div class="film-rank">11</div>
+                    <img src="images/goodbye_lenin_bw.jpg" alt="再见列宁">
+                </div>
+                <div class="film-info">
+                    <h3 class="film-title">再见列宁</h3>
+                    <p class="film-director">沃尔夫冈·贝克</p>
+                    <p class="film-year">2003</p>
+                </div>
+            </article>
+
+            <article class="film-card">
+                <div class="film-poster">
+                    <div class="film-rank">12</div>
+                    <img src="images/artist_bw.jpg" alt="艺术家">
+                </div>
+                <div class="film-info">
+                    <h3 class="film-title">艺术家</h3>
+                    <p class="film-director">米歇尔·阿扎纳维希于斯</p>
+                    <p class="film-year">2011</p>
+                </div>
+            </article>
+
+            <article class="film-card">
+                <div class="film-poster">
+                    <div class="film-rank">13</div>
+                    <img src="images/manhattan_bw.jpg" alt="曼哈顿">
+                </div>
+                <div class="film-info">
+                    <h3 class="film-title">曼哈顿</h3>
+                    <p class="film-director">伍迪·艾伦</p>
+                    <p class="film-year">1979</p>
+                </div>
+            </article>
+
+            <article class="film-card">
+                <div class="film-poster">
+                    <div class="film-rank">14</div>
+                    <img src="images/last_picture_bw.jpg" alt="最后一场电影">
+                </div>
+                <div class="film-info">
+                    <h3 class="film-title">最后一场电影</h3>
+                    <p class="film-director">彼得·博格丹诺维奇</p>
+                    <p class="film-year">1971</p>
+                </div>
+            </article>
+
+            <article class="film-card">
+                <div class="film-poster">
+                    <div class="film-rank">15</div>
+                    <img src="images/young_lincoln_bw.jpg" alt="青年林肯">
+                </div>
+                <div class="film-info">
+                    <h3 class="film-title">青年林肯</h3>
+                    <p class="film-director">约翰·福特</p>
+                    <p class="film-year">1939</p>
+                </div>
+            </article>
+
+            <article class="film-card">
+                <div class="film-poster">
+                    <div class="film-rank">16</div>
+                    <img src="images/touch_evil_bw.jpg" alt="邪恶的接触">
+                </div>
+                <div class="film-info">
+                    <h3 class="film-title">邪恶的接触</h3>
+                    <p class="film-director">奥森·威尔斯</p>
+                    <p class="film-year">1958</p>
+                </div>
+            </article>
+
+            <article class="film-card">
+                <div class="film-poster">
+                    <div class="film-rank">17</div>
+                    <img src="images/belle_jour_bw.jpg" alt="白日美人">
+                </div>
+                <div class="film-info">
+                    <h3 class="film-title">白日美人</h3>
+                    <p class="film-director">路易斯·布努埃尔</p>
+                    <p class="film-year">1967</p>
+                </div>
+            </article>
+
+            <article class="film-card">
+                <div class="film-poster">
+                    <div class="film-rank">18</div>
+                    <img src="images/sunset_bw.jpg" alt="日落大道">
+                </div>
+                <div class="film-info">
+                    <h3 class="film-title">日落大道</h3>
+                    <p class="film-director">比利·怀尔德</p>
+                    <p class="film-year">1950</p>
+                </div>
+            </article>
+
+            <article class="film-card">
+                <div class="film-poster">
+                    <div class="film-rank">19</div>
+                    <img src="images/casablanca_bw.jpg" alt="卡萨布兰卡">
+                </div>
+                <div class="film-info">
+                    <h3 class="film-title">卡萨布兰卡</h3>
+                    <p class="film-director">迈克尔·柯蒂兹</p>
+                    <p class="film-year">1942</p>
+                </div>
+            </article>
+
+            <article class="film-card">
+                <div class="film-poster">
+                    <div class="film-rank">20</div>
+                    <img src="images/general_bw.jpg" alt="将军号">
+                </div>
+                <div class="film-info">
+                    <h3 class="film-title">将军号</h3>
+                    <p class="film-director">巴斯特·基顿</p>
+                    <p class="film-year">1926</p>
+                </div>
+            </article>
+        </div>
+
+        <!-- 观影渠道部分 -->
+        <section class="viewing-channels">
+            <h2>观影渠道</h2>
+            <p class="subtitle">以下平台提供黑白经典电影的在线观看，包含国内可访问的流媒体服务</p>
+            
+            <!-- 国内渠道 -->
+            <div class="channels-section">
+                <h3>中国大陆</h3>
+                <div class="channels-grid">
+                    <a href="https://www.bilibili.com/" target="_blank" class="channel-card">
+                        <div class="channel-name">哔哩哔哩</div>
+                        <div class="channel-desc">B 站电影频道提供大量经典黑白电影，包括 CC 标准收藏系列和修复版老电影。</div>
+                        <div class="channel-meta">
+                            <span class="channel-tag">免费/大会员</span>
+                            <span class="channel-price">部分免费</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.iqiyi.com/" target="_blank" class="channel-card">
+                        <div class="channel-name">爱奇艺</div>
+                        <div class="channel-desc">爱奇艺经典电影频道收录多部黑白大师作品，支持 1080P 高清播放。</div>
+                        <div class="channel-meta">
+                            <span class="channel-tag">VIP 会员</span>
+                            <span class="channel-price">¥15/月</span>
+                        </div>
+                    </a>
+
+                    <a href="https://v.qq.com/" target="_blank" class="channel-card">
+                        <div class="channel-name">腾讯视频</div>
+                        <div class="channel-desc">腾讯电影频道提供经典黑白电影专区，包括希区柯克、费里尼等大师作品。</div>
+                        <div class="channel-meta">
+                            <span class="channel-tag">VIP 会员</span>
+                            <span class="channel-price">¥15/月</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.youku.com/" target="_blank" class="channel-card">
+                        <div class="channel-name">优酷</div>
+                        <div class="channel-desc">优酷经典影院提供大量修复版黑白电影，包括法国新浪潮和意大利新现实主义作品。</div>
+                        <div class="channel-meta">
+                            <span class="channel-tag">VIP 会员</span>
+                            <span class="channel-price">¥15/月</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.miguvideo.com/" target="_blank" class="channel-card">
+                        <div class="channel-name">咪咕视频</div>
+                        <div class="channel-desc">中国移动旗下平台，提供经典电影频道，包含多部黑白获奖影片。</div>
+                        <div class="channel-meta">
+                            <span class="channel-tag">会员/单片</span>
+                            <span class="channel-price">¥10/月</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.1905.com/" target="_blank" class="channel-card">
+                        <div class="channel-name">1905 电影网</div>
+                        <div class="channel-desc">央视电影频道官方网站，提供大量经典老电影免费在线观看。</div>
+                        <div class="channel-meta">
+                            <span class="channel-tag">免费</span>
+                            <span class="channel-price">完全免费</span>
+                        </div>
+                    </a>
+
+                    <a href="https://movie.douban.com/" target="_blank" class="channel-card">
+                        <div class="channel-name">豆瓣电影</div>
+                        <div class="channel-desc">提供黑白电影片单和观影指南，可跳转至合作平台观看。</div>
+                        <div class="channel-meta">
+                            <span class="channel-tag">免费</span>
+                            <span class="channel-price">聚合平台</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.xuexi.cn/" target="_blank" class="channel-card">
+                        <div class="channel-name">学习强国</div>
+                        <div class="channel-desc">免费观看大量经典电影，包括多部黑白艺术电影和纪录片。</div>
+                        <div class="channel-meta">
+                            <span class="channel-tag">免费</span>
+                            <span class="channel-price">完全免费</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 国际渠道 -->
+            <div class="channels-section">
+                <h3>国际平台</h3>
+                <div class="channels-grid">
+                    <a href="https://www.criterion.com/" target="_blank" class="channel-card">
+                        <div class="channel-name">The Criterion Channel</div>
+                        <div class="channel-desc">标准收藏频道，拥有最丰富的经典电影库，包括大量黑白电影大师作品的 4K 修复版。</div>
+                        <div class="channel-meta">
+                            <span class="channel-tag">订阅制</span>
+                            <span class="channel-price">$10.99/月</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.mubi.com/" target="_blank" class="channel-card">
+                        <div class="channel-name">MUBI</div>
+                        <div class="channel-desc">每日推荐一部精选影片的艺术电影平台，包含众多黑白经典和罕见版本。</div>
+                        <div class="channel-meta">
+                            <span class="channel-tag">订阅制</span>
+                            <span class="channel-price">$10.99/月</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.kanopy.com/" target="_blank" class="channel-card">
+                        <div class="channel-name">Kanopy</div>
+                        <div class="channel-desc">通过图书馆或大学免费访问，提供大量经典电影和 CC 标准收藏。</div>
+                        <div class="channel-meta">
+                            <span class="channel-tag">免费</span>
+                            <span class="channel-price">凭图书证</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.filmatique.com/" target="_blank" class="channel-card">
+                        <div class="channel-name">Filmatique</div>
+                        <div class="channel-desc">专注于经典电影和艺术电影的流媒体平台，定期策划黑白电影专题。</div>
+                        <div class="channel-meta">
+                            <span class="channel-tag">订阅制</span>
+                            <span class="channel-price">$9.99/月</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.amazon.com/gp/video/storefront" target="_blank" class="channel-card">
+                        <div class="channel-name">Prime Video</div>
+                        <div class="channel-desc">亚马逊流媒体，提供大量经典黑白电影的租赁和购买，支持 4K 修复版。</div>
+                        <div class="channel-meta">
+                            <span class="channel-tag">租赁/购买</span>
+                            <span class="channel-price">$3.99 起</span>
+                        </div>
+                    </a>
+
+                    <a href="https://tv.apple.com/" target="_blank" class="channel-card">
+                        <div class="channel-name">Apple TV</div>
+                        <div class="channel-desc">苹果平台提供高质量的黑白电影购买和租赁，支持 4K HDR 播放。</div>
+                        <div class="channel-meta">
+                            <span class="channel-tag">租赁/购买</span>
+                            <span class="channel-price">$3.99 起</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.youtube.com/results?search_query=classic+black+and+white+movies" target="_blank" class="channel-card">
+                        <div class="channel-name">YouTube</div>
+                        <div class="channel-desc">YouTube 电影频道提供大量公有领域黑白电影的免费观看，包括早期经典。</div>
+                        <div class="channel-meta">
+                            <span class="channel-tag">免费/付费</span>
+                            <span class="channel-price">部分免费</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.internetarchive.org/details/movies" target="_blank" class="channel-card">
+                        <div class="channel-name">Internet Archive</div>
+                        <div class="channel-desc">互联网档案馆提供大量公有领域黑白电影的免费在线观看和下载。</div>
+                        <div class="channel-meta">
+                            <span class="channel-tag">免费</span>
+                            <span class="channel-price">完全免费</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2024 CINEPHILE HUB · 本站仅供学习交流</p>
+    </footer>
+</body>
+</html>

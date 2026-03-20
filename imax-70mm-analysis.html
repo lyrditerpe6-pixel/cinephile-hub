@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMAX 70mm 的电影魔法 - CINEPHILE HUB</title>
+    <style>
+        @font-face {
+            font-family: 'OPPO Sans';
+            src: url('fonts/OPPO Sans 4.0.ttf') format('truetype');
+            font-weight: 100 900;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: #0a0a0a;
+            --bg-tertiary: #141414;
+            --text-primary: #ffffff;
+            --text-secondary: #86868b;
+            --text-tertiary: #6e6e73;
+            --accent: #f5f5f7;
+            --border: #1d1d1f;
+            --font: 'OPPO Sans', -apple-system, sans-serif;
+            --font-display: 'OPPO Sans', sans-serif;
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: var(--font);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.47059;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 9999;
+            padding: 0 48px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: transparent;
+            opacity: 0;
+            animation: fadeIn 1s var(--ease-out) 0.3s forwards;
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        
+        .nav-logo {
+            font-size: 16px;
+            font-weight: 300;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            text-decoration: none;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+        
+        .nav-logo:hover { opacity: 1; }
+        
+        .nav-back {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .nav-back:hover { color: var(--text-primary); }
+        
+        .hero {
+            position: relative;
+            height: 80vh;
+            min-height: 600px;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/interstellar_hero.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.6) 100%);
+        }
+        
+        .hero-content {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 1400px;
+            width: calc(100% - 96px);
+            text-align: center;
+        }
+        
+        .hero-tag {
+            display: inline-block;
+            padding: 6px 14px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            opacity: 0;
+            animation: fadeInUp 1s var(--ease-out) 0.5s forwards;
+        }
+        
+        .hero-title {
+            font-size: clamp(40px, 6vw, 72px);
+            font-weight: 100;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            opacity: 0;
+            animation: fadeInUp 1s var(--ease-out) 0.7s forwards;
+        }
+        
+        .hero-subtitle {
+            font-size: 20px;
+            font-weight: 300;
+            color: var(--text-secondary);
+            opacity: 0;
+            animation: fadeInUp 1s var(--ease-out) 0.9s forwards;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .content {
+            padding: 100px 48px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .article-body h2 {
+            font-size: 32px;
+            font-weight: 400;
+            margin: 60px 0 24px;
+            letter-spacing: -0.02em;
+        }
+        
+        .article-body h2:first-child {
+            margin-top: 0;
+        }
+        
+        .article-body p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            font-weight: 300;
+        }
+        
+        .article-body blockquote {
+            border-left: 3px solid var(--text-primary);
+            padding-left: 24px;
+            margin: 40px 0;
+            font-size: 20px;
+            font-weight: 300;
+            color: var(--text-primary);
+            font-style: italic;
+        }
+        
+        .article-body ul {
+            margin: 24px 0 24px 24px;
+        }
+        
+        .article-body li {
+            font-size: 17px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            font-weight: 300;
+        }
+        
+        .info-box {
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            padding: 32px;
+            margin: 40px 0;
+        }
+        
+        .info-box h3 {
+            font-size: 20px;
+            font-weight: 400;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+        
+        .info-box p {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 0;
+        }
+        
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin: 40px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .image-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .image-gallery img {
+            width: 100%;
+            border-radius: 12px;
+        }
+        
+        footer {
+            padding: 60px 48px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            margin-top: 100px;
+        }
+        
+        footer p {
+            font-size: 13px;
+            color: var(--text-tertiary);
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <a href="index.html" class="nav-logo">CINEPHILE</a>
+        <a href="index.html" class="nav-back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            返回
+        </a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-tag">技术解析</span>
+            <h1 class="hero-title">IMAX 70mm 的电影魔法</h1>
+            <p class="hero-subtitle">探索胶片电影的极致魅力</p>
+        </div>
+    </section>
+
+    <main class="content">
+        <article class="article-body">
+            <p>当克里斯托弗·诺兰在《奥本海默》中再次使用 IMAX 70mm 胶片拍摄时，他不仅是在致敬电影的历史，更是在捍卫一种濒临失传的艺术形式。在数字摄影机普及的今天，为什么仍有导演坚持使用这种"过时"的技术？</p>
+
+            <h2>什么是 IMAX 70mm？</h2>
+            <p>IMAX 70mm 是一种特殊的胶片格式，使用 70 毫米宽的胶片，横向运行通过摄影机。与标准的 35mm 胶片相比，IMAX 70mm 的画幅面积是它的 10 倍以上，能够捕捉到惊人的细节和清晰度。</p>
+            <p>传统的 35mm 胶片每帧有约 600 万像素的等效分辨率，而 IMAX 70mm 可以达到约 1800 万像素。这意味着在大银幕上放映时，IMAX 70mm 的画面更加锐利、细腻，色彩更加丰富。</p>
+
+            <div class="info-box">
+                <h3>IMAX 70mm 的关键特点</h3>
+                <ul>
+                    <li><strong>画幅比：</strong>1.43:1（传统 IMAX）或 1.90:1（数字 IMAX）</li>
+                    <li><strong>分辨率：</strong>约 1800 万像素等效</li>
+                    <li><strong>帧率：</strong>24fps（标准）或 48fps（高帧率）</li>
+                    <li><strong>声音：</strong>IMAX 专有 12 声道环绕声系统</li>
+                </ul>
+            </div>
+
+            <h2>诺兰的胶片执念</h2>
+            <p>诺兰是当代最著名的胶片倡导者之一。从《星际穿越》到《敦刻尔克》，再到《信条》和《奥本海默》，他始终坚持使用胶片拍摄，尤其是 IMAX 70mm 格式。</p>
+            <blockquote>"胶片是一种经过时间考验的媒介。它已经存在了一百多年，而且它还会继续存在下去。数字格式每几年就更新一次，但胶片是永恒的。" — 克里斯托弗·诺兰</blockquote>
+            <p>在《奥本海默》中，诺兰首次使用了 IMAX 推出的黑白胶片，专门用于拍摄施特劳斯的主观视角场景。这种胶片的感光度更高，颗粒更细，能够呈现出独特的视觉质感。</p>
+
+            <h2>为什么 IMAX 70mm 如此特别？</h2>
+            <p>首先是<strong>沉浸感</strong>。IMAX 70mm 的超大画幅填满了观众的 peripheral vision（周边视野），创造出一种被画面包围的感觉。这种体验是家庭流媒体永远无法复制的。</p>
+            <p>其次是<strong>质感</strong>。胶片的颗粒感、色彩还原和动态范围都有独特的"模拟"特质。数字影像虽然干净，但有时显得过于完美，缺乏情感温度。</p>
+            <p>最后是<strong>仪式感</strong>。IMAX 70mm 拷贝重达数百磅，需要专门的放映设备和 trained projectionist（专业放映员）。观看一部 IMAX 70mm 电影，就像参加一场特殊的仪式。</p>
+
+            <h2>IMAX 70mm 代表作品</h2>
+            <div class="image-gallery">
+                <div>
+                    <img src="images/interstellar_hero.jpg" alt="星际穿越">
+                    <p style="text-align: center; margin-top: 12px; font-size: 14px; color: var(--text-secondary);">《星际穿越》(2014) - 诺兰首次大规模使用 IMAX 70mm</p>
+                </div>
+                <div>
+                    <img src="images/oppenheimer_hero.jpg" alt="奥本海默">
+                    <p style="text-align: center; margin-top: 12px; font-size: 14px; color: var(--text-secondary);">《奥本海默》(2023) - 首部使用 IMAX 黑白胶片的电影</p>
+                </div>
+            </div>
+
+            <h2>胶片 vs 数字：一场未结束的辩论</h2>
+            <p>数字摄影机的进步是显而易见的：更便宜、更便捷、后期制作更灵活。但胶片的拥护者认为，数字影像缺乏胶片的"灵魂"。</p>
+            <p>这场辩论可能永远没有标准答案。重要的是，IMAX 70mm 为电影人提供了一种选择——一种追求极致画质的选择。在流媒体时代，这种选择显得尤为珍贵。</p>
+
+            <h2>结语：大银幕的未来</h2>
+            <p>IMAX 70mm 不是怀旧，而是一种宣言。它提醒我们，电影不仅仅是内容，更是一种体验。当我们在家里用手机刷短视频时，诺兰和他的同行们正在用 70mm 胶片拍摄一部又一部史诗，捍卫着大银幕的尊严。</p>
+            <p>下一次，当你有机会在 IMAX 影院观看一部 70mm 胶片电影时，不要错过。那不仅是一场电影，更是一次与电影历史的对话。</p>
+        </article>
+    </main>
+
+    <footer>
+        <p>© 2024 CINEPHILE HUB · 本站仅供学习交流</p>
+    </footer>
+</body>
+</html>

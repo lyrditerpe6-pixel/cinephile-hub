@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>法国新浪潮运动 - CINEPHILE HUB</title>
+    <style>
+        @font-face {
+            font-family: 'OPPO Sans';
+            src: url('fonts/OPPO Sans 4.0.ttf') format('truetype');
+            font-weight: 100 900;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: #0a0a0a;
+            --bg-tertiary: #141414;
+            --text-primary: #ffffff;
+            --text-secondary: #86868b;
+            --text-tertiary: #6e6e73;
+            --accent: #f5f5f7;
+            --border: #1d1d1f;
+            --font: 'OPPO Sans', -apple-system, sans-serif;
+            --font-display: 'OPPO Sans', sans-serif;
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: var(--font);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.47059;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* 导航 - 透明背景，logo 左侧 */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 9999;
+            padding: 0 48px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: transparent;
+            opacity: 0;
+            animation: fadeIn 1s var(--ease-out) 0.3s forwards;
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        
+        .nav-logo {
+            font-size: 16px;
+            font-weight: 300;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            text-decoration: none;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+        
+        .nav-logo:hover { opacity: 1; }
+        
+        .nav-back {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .nav-back:hover { color: var(--text-primary); }
+        
+        /* 英雄区 */
+        .hero {
+            position: relative;
+            height: 70vh;
+            min-height: 500px;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/breathless_still.jpg');
+            background-size: cover;
+            background-position: center;
+            animation: heroZoom 20s ease-out forwards;
+        }
+        
+        @keyframes heroZoom {
+            from { transform: scale(1.1); }
+            to { transform: scale(1); }
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(0,0,0,0.2) 0%,
+                rgba(0,0,0,0.4) 50%,
+                var(--bg-primary) 100%
+            );
+        }
+        
+        .hero-content {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 1400px;
+            width: calc(100% - 96px);
+            z-index: 10;
+        }
+        
+        .hero-tag {
+            display: inline-block;
+            padding: 6px 14px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            opacity: 0;
+            animation: fadeInUp 1s var(--ease-out) 0.5s forwards;
+        }
+        
+        .hero-title {
+            font-size: clamp(40px, 6vw, 72px);
+            font-weight: 100;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            opacity: 0;
+            animation: fadeInUp 1s var(--ease-out) 0.7s forwards;
+        }
+        
+        .hero-subtitle {
+            font-size: 20px;
+            font-weight: 300;
+            color: var(--text-secondary);
+            opacity: 0;
+            animation: fadeInUp 1s var(--ease-out) 0.9s forwards;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 24px;
+            opacity: 0;
+            animation: fadeInUp 1s var(--ease-out) 1.1s forwards;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: 100;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 6px;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* 内容区 - 居中布局 */
+        .content {
+            padding: 100px 48px;
+        }
+        
+        .content-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content { padding: 0 24px; }
+            .content { padding: 60px 24px; }
+            .nav { padding: 0 24px; }
+            .hero-stats { gap: 20px; }
+        }
+        
+        /* 专题介绍 */
+        .collection-intro {
+            margin-bottom: 80px;
+        }
+        
+        .collection-intro p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            max-width: 100%;
+            display: inline-block;
+        }
+        
+        /* 电影网格 */
+        .films-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 32px;
+            margin-bottom: 80px;
+        }
+        
+        .film-card {
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s, transform 0.6s var(--ease-out);
+        }
+        
+        .film-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .film-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .film-poster {
+            position: relative;
+            aspect-ratio: 2/3;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+        
+        .film-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--ease-out);
+        }
+        
+        .film-card:hover .film-poster img {
+            transform: scale(1.05);
+        }
+        
+        .film-poster::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        
+        .film-card:hover .film-poster::after {
+            opacity: 1;
+        }
+        
+        .film-rank {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.95);
+            color: var(--bg-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 2;
+        }
+        
+        .film-info h3 {
+            font-size: 18px;
+            font-weight: 400;
+            margin-bottom: 6px;
+            letter-spacing: -0.01em;
+        }
+        
+        .film-info .director {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+        
+        .film-info .year {
+            font-size: 13px;
+            color: var(--text-tertiary);
+        }
+        
+        /* 导演介绍 */
+        .directors-section {
+            padding: 80px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 80px;
+        }
+        
+        .directors-section h2 {
+            font-size: 32px;
+            font-weight: 200;
+            margin-bottom: 48px;
+            letter-spacing: -0.02em;
+        }
+        
+        .directors-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
+        
+        @media (max-width: 1024px) {
+            .directors-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        @media (max-width: 768px) {
+            .directors-grid { grid-template-columns: 1fr; }
+        }
+        
+        .director-card {
+            text-align: center;
+        }
+        
+        .director-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 20px;
+        }
+        
+        .director-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .director-card h3 {
+            font-size: 18px;
+            font-weight: 400;
+            margin-bottom: 6px;
+        }
+        
+        .director-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        /* 历史时间轴 - 横向排列 */
+        .timeline-section {
+            margin-bottom: 80px;
+        }
+        
+        .timeline-section h2 {
+            font-size: 32px;
+            font-weight: 200;
+            margin-bottom: 48px;
+            letter-spacing: -0.02em;
+        }
+        
+        .timeline {
+            position: relative;
+            display: flex;
+            gap: 40px;
+            padding-top: 40px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 16px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--border);
+        }
+        
+        .timeline-item {
+            position: relative;
+            flex: 1;
+            min-width: 200px;
+            padding-top: 40px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 12px;
+            background: var(--bg-primary);
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .timeline-year {
+            font-size: 14px;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        
+        .timeline-content h3 {
+            font-size: 18px;
+            font-weight: 400;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        
+        .timeline-content p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            text-align: center;
+        }
+        
+        @media (max-width: 1024px) {
+            .timeline {
+                flex-wrap: wrap;
+            }
+            .timeline-item {
+                min-width: calc(50% - 20px);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .timeline {
+                flex-direction: column;
+                padding-left: 20px;
+            }
+            .timeline::before {
+                top: 0;
+                left: 8px;
+                right: auto;
+                width: 2px;
+                height: 100%;
+            }
+            .timeline-item {
+                min-width: 100%;
+                padding-left: 40px;
+                padding-top: 0;
+            }
+            .timeline-item::before {
+                top: 6px;
+                left: -24px;
+                transform: none;
+            }
+            .timeline-year,
+            .timeline-content h3,
+            .timeline-content p {
+                text-align: left;
+            }
+        }
+        
+        /* 页脚 */
+        .footer {
+            padding: 80px 48px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+        
+        .footer p {
+            font-size: 12px;
+            color: var(--text-tertiary);
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航 -->
+    <nav class="nav">
+        <a href="index.html" class="nav-logo">CINEPHILE</a>
+        <a href="index.html#collections" class="nav-back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M15 18l-6-6 6-6"/>
+            </svg>
+            <span>返回</span>
+        </a>
+    </nav>
+
+    <!-- 英雄区 -->
+    <header class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-tag">专题策划</span>
+            <h1 class="hero-title">法国新浪潮运动</h1>
+            <p class="hero-subtitle">从戈达尔到特吕弗，探索改变电影语言的 1960 年代革新</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">15</div>
+                    <div class="stat-label">部影片</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">位导演</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1958-1968</div>
+                    <div class="stat-label">时期</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 内容 -->
+    <main class="content">
+        <div class="content-container">
+            <!-- 专题介绍 -->
+            <section class="collection-intro">
+                <p>
+                    法国新浪潮（Nouvelle Vague）是 20 世纪 50 年代末至 60 年代初在法国兴起的一场电影运动，它彻底改变了电影的叙事方式、拍摄技术和美学风格，对后世电影产生了深远影响。这场运动的先驱者们——包括让-吕克·戈达尔、弗朗索瓦·特吕弗、克劳德·夏布洛尔、埃里克·侯麦和雅克·里维特——最初都是《电影手册》杂志的影评人，他们推崇作者论，认为导演应该是电影的真正作者，并倡导打破传统电影的陈规陋习。
+                </p>
+            </section>
+
+            <!-- 电影列表 -->
+            <section class="films-section">
+                <div class="films-grid">
+                    <article class="film-card">
+                        <div class="film-poster">
+                            <span class="film-rank">1</span>
+                            <img src="images/breathless.jpg" alt="精疲力尽">
+                        </div>
+                        <div class="film-info">
+                            <h3>精疲力尽</h3>
+                            <p class="director">让-吕克·戈达尔</p>
+                            <p class="year">1960</p>
+                        </div>
+                    </article>
+
+                    <article class="film-card">
+                        <div class="film-poster">
+                            <span class="film-rank">2</span>
+                            <img src="images/400_blows.jpg" alt="四百击">
+                        </div>
+                        <div class="film-info">
+                            <h3>四百击</h3>
+                            <p class="director">弗朗索瓦·特吕弗</p>
+                            <p class="year">1959</p>
+                        </div>
+                    </article>
+
+                    <article class="film-card">
+                        <div class="film-poster">
+                            <span class="film-rank">3</span>
+                            <img src="images/cousins.jpg" alt="表兄弟">
+                        </div>
+                        <div class="film-info">
+                            <h3>表兄弟</h3>
+                            <p class="director">克劳德·夏布洛尔</p>
+                            <p class="year">1959</p>
+                        </div>
+                    </article>
+
+                    <article class="film-card">
+                        <div class="film-poster">
+                            <span class="film-rank">4</span>
+                            <img src="images/jules_jim.jpg" alt="朱尔与吉姆">
+                        </div>
+                        <div class="film-info">
+                            <h3>朱尔与吉姆</h3>
+                            <p class="director">弗朗索瓦·特吕弗</p>
+                            <p class="year">1962</p>
+                        </div>
+                    </article>
+
+                    <article class="film-card">
+                        <div class="film-poster">
+                            <span class="film-rank">5</span>
+                            <img src="images/pierrot_fou_vert.jpg" alt="狂人皮埃罗">
+                        </div>
+                        <div class="film-info">
+                            <h3>狂人皮埃罗</h3>
+                            <p class="director">让-吕克·戈达尔</p>
+                            <p class="year">1965</p>
+                        </div>
+                    </article>
+
+                    <article class="film-card">
+                        <div class="film-poster">
+                            <span class="film-rank">6</span>
+                            <img src="images/la_collectionneuse.jpg" alt="女收藏家">
+                        </div>
+                        <div class="film-info">
+                            <h3>女收藏家</h3>
+                            <p class="director">埃里克·侯麦</p>
+                            <p class="year">1967</p>
+                        </div>
+                    </article>
+
+                    <article class="film-card">
+                        <div class="film-poster">
+                            <span class="film-rank">7</span>
+                            <img src="images/paris_nous_appartient.jpg" alt="巴黎属于我们">
+                        </div>
+                        <div class="film-info">
+                            <h3>巴黎属于我们</h3>
+                            <p class="director">雅克·里维特</p>
+                            <p class="year">1961</p>
+                        </div>
+                    </article>
+
+                    <article class="film-card">
+                        <div class="film-poster">
+                            <span class="film-rank">8</span>
+                            <img src="images/le_mepris.jpg" alt="轻蔑">
+                        </div>
+                        <div class="film-info">
+                            <h3>轻蔑</h3>
+                            <p class="director">让-吕克·戈达尔</p>
+                            <p class="year">1963</p>
+                        </div>
+                    </article>
+
+                    <article class="film-card">
+                        <div class="film-poster">
+                            <span class="film-rank">9</span>
+                            <img src="images/tirez_pianiste.jpg" alt="射杀钢琴师">
+                        </div>
+                        <div class="film-info">
+                            <h3>射杀钢琴师</h3>
+                            <p class="director">弗朗索瓦·特吕弗</p>
+                            <p class="year">1960</p>
+                        </div>
+                    </article>
+
+                    <article class="film-card">
+                        <div class="film-poster">
+                            <span class="film-rank">10</span>
+                            <img src="images/ma_nuit_chez_maud.jpg" alt="慕德家的一夜">
+                        </div>
+                        <div class="film-info">
+                            <h3>慕德家的一夜</h3>
+                            <p class="director">埃里克·侯麦</p>
+                            <p class="year">1969</p>
+                        </div>
+                    </article>
+
+                    <article class="film-card">
+                        <div class="film-poster">
+                            <span class="film-rank">11</span>
+                            <img src="images/femme_femme.jpg" alt="女人就是女人">
+                        </div>
+                        <div class="film-info">
+                            <h3>女人就是女人</h3>
+                            <p class="director">让-吕克·戈达尔</p>
+                            <p class="year">1961</p>
+                        </div>
+                    </article>
+
+                    <article class="film-card">
+                        <div class="film-poster">
+                            <span class="film-rank">12</span>
+                            <img src="images/antoine_colette.jpg" alt="安托万与柯莱特">
+                        </div>
+                        <div class="film-info">
+                            <h3>安托万与柯莱特</h3>
+                            <p class="director">弗朗索瓦·特吕弗</p>
+                            <p class="year">1962</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 导演介绍 -->
+            <section class="directors-section">
+                <h2>核心导演</h2>
+                <div class="directors-grid">
+                    <div class="director-card">
+                        <div class="director-photo">
+                            <img src="images/godard.jpg" alt="戈达尔">
+                        </div>
+                        <h3>让-吕克·戈达尔</h3>
+                        <p>新浪潮最具颠覆性的导演，以跳切、打破第四面墙等实验手法闻名</p>
+                    </div>
+
+                    <div class="director-card">
+                        <div class="director-photo">
+                            <img src="images/truffaut.jpg" alt="特吕弗">
+                        </div>
+                        <h3>弗朗索瓦·特吕弗</h3>
+                        <p>最会讲故事的新浪潮导演，"安托万五部曲"影响深远</p>
+                    </div>
+
+                    <div class="director-card">
+                        <div class="director-photo">
+                            <img src="images/rohmer.jpg" alt="侯麦">
+                        </div>
+                        <h3>埃里克·侯麦</h3>
+                        <p>以"道德故事"系列闻名，擅长探讨爱情与道德的微妙关系</p>
+                    </div>
+
+                    <div class="director-card">
+                        <div class="director-photo">
+                            <img src="images/chabrol.jpg" alt="夏布洛尔">
+                        </div>
+                        <h3>克劳德·夏布洛尔</h3>
+                        <p>新浪潮第一位拍摄长片的导演，后转向悬疑惊悚类型</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 历史时间轴 -->
+            <section class="timeline-section">
+                <h2>运动时间轴</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1954</div>
+                        <div class="timeline-content">
+                            <h3>特吕弗发表《法国电影的某种趋势》</h3>
+                            <p>这篇在《电影手册》发表的文章被视为新浪潮的宣言，提出了"作者论"的概念</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">1958</div>
+                        <div class="timeline-content">
+                            <h3>新浪潮元年</h3>
+                            <p>夏布洛尔的《漂亮的塞尔日》和《表兄弟》、特吕弗的《四百击》等作品相继问世</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">1959</div>
+                        <div class="timeline-content">
+                            <h3>戛纳的突破</h3>
+                            <p>特吕弗的《四百击》获得戛纳最佳导演奖，新浪潮获得国际认可</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">1960</div>
+                        <div class="timeline-content">
+                            <h3>戈达尔的《精疲力尽》</h3>
+                            <p>这部影片以其革命性的跳切技术彻底改变了电影剪辑语言</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">1962</div>
+                        <div class="timeline-content">
+                            <h3>《朱尔与吉姆》</h3>
+                            <p>特吕弗的代表作，以其自由的叙事和对爱情的复杂描绘成为经典</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">1968</div>
+                        <div class="timeline-content">
+                            <h3>运动的终结</h3>
+                            <p>五月风暴后，新浪潮逐渐消散，但其影响持续至今</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 观影渠道部分 -->
+            <section class="viewing-channels" style="margin-top: 100px; padding-top: 60px; border-top: 1px solid var(--border);">
+                <h2 style="font-size: 32px; font-weight: 700; margin-bottom: 40px; text-align: center;">法国新浪潮观影渠道</h2>
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;">
+                    <a href="https://www.criterion.com/" target="_blank" style="background: var(--bg-tertiary); border-radius: 12px; padding: 24px; text-decoration: none; transition: all 0.3s; border: 1px solid var(--border);">
+                        <div style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">The Criterion Channel</div>
+                        <div style="font-size: 14px; color: var(--text-secondary); line-height: 1.5;">标准收藏拥有最丰富的法国新浪潮电影库，包括戈达尔、特吕弗、侯麦等大师作品的 4K 修复版。</div>
+                        <span style="display: inline-block; margin-top: 12px; padding: 4px 12px; background: var(--bg-secondary); border-radius: 20px; font-size: 12px; color: var(--text-tertiary);">订阅制</span>
+                    </a>
+
+                    <a href="https://www.mubi.com/" target="_blank" style="background: var(--bg-tertiary); border-radius: 12px; padding: 24px; text-decoration: none; transition: all 0.3s; border: 1px solid var(--border);">
+                        <div style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">MUBI</div>
+                        <div style="font-size: 14px; color: var(--text-secondary); line-height: 1.5;">MUBI 定期策划法国新浪潮专题，提供精心挑选的大师作品，包括许多罕见版本。</div>
+                        <span style="display: inline-block; margin-top: 12px; padding: 4px 12px; background: var(--bg-secondary); border-radius: 20px; font-size: 12px; color: var(--text-tertiary);">订阅制</span>
+                    </a>
+
+                    <a href="https://www.kanopy.com/" target="_blank" style="background: var(--bg-tertiary); border-radius: 12px; padding: 24px; text-decoration: none; transition: all 0.3s; border: 1px solid var(--border);">
+                        <div style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">Kanopy</div>
+                        <div style="font-size: 14px; color: var(--text-secondary); line-height: 1.5;">通过图书馆或大学免费访问，提供大量法国新浪潮经典影片，包括 CC 标准收藏。</div>
+                        <span style="display: inline-block; margin-top: 12px; padding: 4px 12px; background: var(--bg-secondary); border-radius: 20px; font-size: 12px; color: var(--text-tertiary);">免费</span>
+                    </a>
+
+                    <a href="https://www.amazon.com/gp/video/storefront?benefitId=prime-video" target="_blank" style="background: var(--bg-tertiary); border-radius: 12px; padding: 24px; text-decoration: none; transition: all 0.3s; border: 1px solid var(--border);">
+                        <div style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">Prime Video</div>
+                        <div style="font-size: 14px; color: var(--text-secondary); line-height: 1.5;">亚马逊提供多部法国新浪潮电影的租赁和购买，部分包含在 Prime 会员中。</div>
+                        <span style="display: inline-block; margin-top: 12px; padding: 4px 12px; background: var(--bg-secondary); border-radius: 20px; font-size: 12px; color: var(--text-tertiary);">租赁/购买</span>
+                    </a>
+
+                    <a href="https://tv.apple.com/" target="_blank" style="background: var(--bg-tertiary); border-radius: 12px; padding: 24px; text-decoration: none; transition: all 0.3s; border: 1px solid var(--border);">
+                        <div style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">Apple TV</div>
+                        <div style="font-size: 14px; color: var(--text-secondary); line-height: 1.5;">苹果平台提供高质量的法国新浪潮电影购买和租赁，支持 4K HDR 播放。</div>
+                        <span style="display: inline-block; margin-top: 12px; padding: 4px 12px; background: var(--bg-secondary); border-radius: 20px; font-size: 12px; color: var(--text-tertiary);">租赁/购买</span>
+                    </a>
+
+                    <a href="https://www.filmatique.com/" target="_blank" style="background: var(--bg-tertiary); border-radius: 12px; padding: 24px; text-decoration: none; transition: all 0.3s; border: 1px solid var(--border);">
+                        <div style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">Filmatique</div>
+                        <div style="font-size: 14px; color: var(--text-secondary); line-height: 1.5;">专注于经典电影和艺术电影的流媒体平台，定期策划法国新浪潮专题。</div>
+                        <span style="display: inline-block; margin-top: 12px; padding: 4px 12px; background: var(--bg-secondary); border-radius: 20px; font-size: 12px; color: var(--text-tertiary);">订阅制</span>
+                    </a>
+
+                    <a href="https://www.youtube.com/results?search_query=french+new+wave+cinema+full+movie" target="_blank" style="background: var(--bg-tertiary); border-radius: 12px; padding: 24px; text-decoration: none; transition: all 0.3s; border: 1px solid var(--border);">
+                        <div style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">YouTube</div>
+                        <div style="font-size: 14px; color: var(--text-secondary); line-height: 1.5;">YouTube 上有许多法国新浪潮电影的免费观看选项，包括一些公有领域作品。</div>
+                        <span style="display: inline-block; margin-top: 12px; padding: 4px 12px; background: var(--bg-secondary); border-radius: 20px; font-size: 12px; color: var(--text-tertiary);">免费/付费</span>
+                    </a>
+
+                    <a href="https://www.internetarchive.org/details/movies" target="_blank" style="background: var(--bg-tertiary); border-radius: 12px; padding: 24px; text-decoration: none; transition: all 0.3s; border: 1px solid var(--border);">
+                        <div style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">Internet Archive</div>
+                        <div style="font-size: 14px; color: var(--text-secondary); line-height: 1.5;">互联网档案馆提供大量公有领域法国电影的免费在线观看，包括早期新浪潮作品。</div>
+                        <span style="display: inline-block; margin-top: 12px; padding: 4px 12px; background: var(--bg-secondary); border-radius: 20px; font-size: 12px; color: var(--text-tertiary);">免费</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 国内渠道 -->
+            <section class="viewing-channels" style="margin-top: 60px;">
+                <h3 style="font-size: 24px; font-weight: 600; margin-bottom: 24px; color: var(--text-primary);">中国大陆观影渠道</h3>
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;">
+                    <a href="https://www.bilibili.com/search?keyword=法国新浪潮" target="_blank" style="background: var(--bg-tertiary); border-radius: 12px; padding: 24px; text-decoration: none; transition: all 0.3s; border: 1px solid var(--border);">
+                        <div style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">哔哩哔哩</div>
+                        <div style="font-size: 14px; color: var(--text-secondary); line-height: 1.5;">B 站电影频道提供法国新浪潮大师作品，包括戈达尔、特吕弗经典。</div>
+                        <span style="display: inline-block; margin-top: 12px; padding: 4px 12px; background: var(--bg-secondary); border-radius: 20px; font-size: 12px; color: var(--text-tertiary);">部分免费</span>
+                    </a>
+
+                    <a href="https://www.iqiyi.com/search?keyword=法国新浪潮" target="_blank" style="background: var(--bg-tertiary); border-radius: 12px; padding: 24px; text-decoration: none; transition: all 0.3s; border: 1px solid var(--border);">
+                        <div style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">爱奇艺</div>
+                        <div style="font-size: 14px; color: var(--text-secondary); line-height: 1.5;">经典电影频道收录多部法国新浪潮代表作，支持高清播放。</div>
+                        <span style="display: inline-block; margin-top: 12px; padding: 4px 12px; background: var(--bg-secondary); border-radius: 20px; font-size: 12px; color: var(--text-tertiary);">VIP 会员</span>
+                    </a>
+
+                    <a href="https://v.qq.com/search?keyword=法国新浪潮" target="_blank" style="background: var(--bg-tertiary); border-radius: 12px; padding: 24px; text-decoration: none; transition: all 0.3s; border: 1px solid var(--border);">
+                        <div style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">腾讯视频</div>
+                        <div style="font-size: 14px; color: var(--text-secondary); line-height: 1.5;">腾讯电影频道提供法国新浪潮专题，包括《精疲力尽》《四百击》等。</div>
+                        <span style="display: inline-block; margin-top: 12px; padding: 4px 12px; background: var(--bg-secondary); border-radius: 20px; font-size: 12px; color: var(--text-tertiary);">VIP 会员</span>
+                    </a>
+
+                    <a href="https://www.youku.com/search?keyword=法国新浪潮" target="_blank" style="background: var(--bg-tertiary); border-radius: 12px; padding: 24px; text-decoration: none; transition: all 0.3s; border: 1px solid var(--border);">
+                        <div style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">优酷</div>
+                        <div style="font-size: 14px; color: var(--text-secondary); line-height: 1.5;">优酷经典影院提供大量法国新浪潮修复版电影。</div>
+                        <span style="display: inline-block; margin-top: 12px; padding: 4px 12px; background: var(--bg-secondary); border-radius: 20px; font-size: 12px; color: var(--text-tertiary);">VIP 会员</span>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2024 CINEPHILE HUB · 本站仅供学习交流</p>
+    </footer>
+
+    <script>
+        // 滚动动画
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.film-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

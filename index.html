@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CINEPHILE HUB - 电影爱好者</title>
+    <style>
+        @font-face {
+            font-family: 'OPPO Sans';
+            src: url('fonts/OPPO Sans 4.0.ttf') format('truetype');
+            font-weight: 100 900;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: #0a0a0a;
+            --bg-tertiary: #141414;
+            --text-primary: #ffffff;
+            --text-secondary: #86868b;
+            --text-tertiary: #6e6e73;
+            --accent: #f5f5f7;
+            --border: #1d1d1f;
+            --font: 'OPPO Sans', -apple-system, sans-serif;
+            /* Apple 风格缓动函数 */
+            --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
+            --apple-ease-fast: cubic-bezier(0.25, 1, 0.5, 1);
+            --apple-ease-slow: cubic-bezier(0.1, 1, 0.4, 1);
+        }
+        
+        /* 页面加载动画 */
+        body {
+            animation: pageFadeIn 0.8s var(--apple-ease) forwards;
+        }
+        
+        @keyframes pageFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: var(--font);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.47059;
+            -webkit-font-smoothing: antialiased;
+            will-change: auto;
+        }
+        
+        /* 导航 - 透明背景，logo左侧 */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 9999;
+            padding: 0 48px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: transparent;
+        }
+        
+        .nav-logo {
+            font-size: 16px;
+            font-weight: 300;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            text-decoration: none;
+            opacity: 0.9;
+        }
+        
+        .nav-search-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .nav-search-icon:hover {
+            color: var(--text-primary);
+        }
+        
+        .nav-search-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+        
+        /* Hero - 完全复制详情页 */
+        .hero {
+            position: relative;
+            height: 90vh;
+            min-height: 700px;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            will-change: transform;
+            transform: translateY(0);
+            transition: transform 0.1s linear;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(0,0,0,0.2) 0%,
+                rgba(0,0,0,0.4) 50%,
+                var(--bg-primary) 100%
+            );
+        }
+        
+        .hero-content {
+            position: absolute;
+            bottom: 40px;
+            left: 48px;
+            right: 48px;
+            z-index: 10;
+            text-align: left;
+        }
+        
+        .hero-title-wrapper {
+            text-decoration: none;
+            color: var(--text-primary);
+            display: block;
+        }
+        
+        .hero-title-row {
+            display: flex;
+            align-items: baseline;
+            gap: 24px;
+        }
+        
+        .hero-title-cn {
+            font-size: clamp(32px, 5vw, 64px);
+            font-weight: 100;
+            letter-spacing: -0.02em;
+            line-height: 1;
+        }
+        
+        .hero-title-en {
+            font-size: clamp(20px, 3vw, 32px);
+            font-weight: 100;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+        
+        /* 向下箭头 */
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            right: 48px;
+            z-index: 20;
+            color: var(--text-secondary);
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+        
+        .hero-scroll svg {
+            width: 32px;
+            height: 32px;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(10px); }
+            60% { transform: translateY(5px); }
+        }
+        
+        /* 内容区 */
+        .section {
+            padding: 100px 48px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            margin-bottom: 48px;
+            text-align: center;
+        }
+        
+        .section-title-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        
+        .section-title-en {
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+        
+        .section-title-cn {
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 4px;
+        }
+        
+        .section-subtitle {
+            font-size: 14px;
+            font-weight: 300;
+            color: var(--text-tertiary);
+            line-height: 1.6;
+            letter-spacing: 0.5px;
+        }
+        
+        /* 影片网格 */
+        .film-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        
+        .film-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.6s var(--apple-ease),
+                        box-shadow 0.6s var(--apple-ease);
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            opacity: 0;
+            transform: translateY(30px);
+            will-change: transform, opacity;
+        }
+        
+        .film-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .film-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        
+        /* 延迟链 - Apple 风格 stagger 效果 */
+        .film-card:nth-child(1) { transition-delay: 0.1s; }
+        .film-card:nth-child(2) { transition-delay: 0.2s; }
+        .film-card:nth-child(3) { transition-delay: 0.3s; }
+        .film-card:nth-child(4) { transition-delay: 0.1s; }
+        .film-card:nth-child(5) { transition-delay: 0.2s; }
+        .film-card:nth-child(6) { transition-delay: 0.3s; }
+        
+        .film-poster {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16/9;
+            overflow: hidden;
+        }
+        
+        .film-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--apple-ease),
+                        opacity 0.6s var(--apple-ease);
+            opacity: 0;
+            transform: scale(0.95);
+        }
+        
+        .film-poster img.loaded {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .film-poster::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%);
+        }
+        
+        .film-card:hover .film-poster img {
+            transform: scale(1.05);
+        }
+        
+        .film-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 16px 20px;
+            z-index: 10;
+        }
+        
+        .film-title {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 0;
+            letter-spacing: 1.5px;
+            color: #fff;
+            transition: all 0.4s var(--apple-ease);
+        }
+        
+        .film-meta {
+            font-size: 12px;
+            color: rgba(255,255,255,0.7);
+            margin-top: 8px;
+            margin-bottom: 8px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s var(--apple-ease);
+            max-height: 0;
+            overflow: hidden;
+        }
+        
+        .film-card:hover .film-meta {
+            opacity: 1;
+            transform: translateY(0);
+            max-height: 30px;
+        }
+        
+        .film-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s var(--apple-ease);
+            max-height: 0;
+            overflow: hidden;
+        }
+        
+        .film-card:hover .film-tags {
+            opacity: 1;
+            transform: translateY(0);
+            max-height: 25px;
+        }
+        
+        .film-tag {
+            padding: 3px 10px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            font-size: 11px;
+            color: #fff;
+        }
+        
+        /* 深度解析 - 列表式布局 */
+        .analysis-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        
+        .analysis-item {
+            display: flex;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.6s var(--apple-ease),
+                        background 0.6s var(--apple-ease),
+                        box-shadow 0.6s var(--apple-ease);
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            opacity: 0;
+            transform: translateY(30px);
+            will-change: transform, opacity;
+        }
+        
+        .analysis-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .analysis-item:hover {
+            background: var(--bg-tertiary);
+            transform: translateX(8px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        /* 延迟链 */
+        .analysis-item:nth-child(1) { transition-delay: 0.1s; }
+        .analysis-item:nth-child(2) { transition-delay: 0.2s; }
+        .analysis-item:nth-child(3) { transition-delay: 0.3s; }
+        
+        .analysis-item-image {
+            width: 300px;
+            flex-shrink: 0;
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 16/9;
+        }
+        
+        .analysis-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--apple-ease),
+                        opacity 0.6s var(--apple-ease);
+            opacity: 0;
+            transform: scale(0.95);
+        }
+        
+        .analysis-item-image img.loaded {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .analysis-item:hover .analysis-item-image img {
+            transform: scale(1.05);
+        }
+        
+        .analysis-item-content {
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex: 1;
+            min-height: 168px;
+        }
+        
+        .analysis-item-category {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+        
+        .analysis-item-title {
+            font-size: 24px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+        
+        .analysis-item-excerpt {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+        
+        .analysis-item-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 20px;
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.4s var(--apple-ease);
+            max-height: 0;
+            overflow: hidden;
+        }
+        
+        .analysis-item:hover .analysis-item-link {
+            opacity: 1;
+            transform: translateX(0);
+            max-height: 30px;
+        }
+        
+        .analysis-item-link svg {
+            width: 16px;
+            height: 16px;
+        }
+        
+        .analysis-link:hover {
+            gap: 12px;
+        }
+        
+        .analysis-link svg {
+            width: 16px;
+            height: 16px;
+        }
+        
+        /* 专题策划 - 网格卡片式 */
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        
+        .collection-item {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.6s var(--apple-ease),
+                        box-shadow 0.6s var(--apple-ease);
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            opacity: 0;
+            transform: translateY(30px);
+            will-change: transform, opacity;
+        }
+        
+        .collection-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .collection-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        
+        /* 延迟链 */
+        .collection-item:nth-child(1) { transition-delay: 0.1s; }
+        .collection-item:nth-child(2) { transition-delay: 0.2s; }
+        .collection-item:nth-child(3) { transition-delay: 0.3s; }
+        
+        .collection-item-poster {
+            width: 100%;
+            aspect-ratio: 16/9;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .collection-item-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--apple-ease),
+                        opacity 0.6s var(--apple-ease);
+            opacity: 0;
+            transform: scale(0.95);
+        }
+        
+        .collection-item-poster img.loaded {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .collection-item:hover .collection-item-poster img {
+            transform: scale(1.05);
+        }
+        
+        .collection-item-poster::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%);
+        }
+        
+        .collection-item-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 16px 20px;
+            z-index: 10;
+        }
+        
+        .collection-item-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            font-size: 11px;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+        
+        .collection-item-title {
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            color: #fff;
+            margin-bottom: 0;
+        }
+        
+        .collection-item-desc {
+            font-size: 13px;
+            color: rgba(255,255,255,0.8);
+            line-height: 1.5;
+            margin-top: 10px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s var(--apple-ease);
+            max-height: 0;
+            overflow: hidden;
+        }
+        
+        .collection-item:hover .collection-item-desc {
+            opacity: 1;
+            transform: translateY(0);
+            max-height: 60px;
+        }
+        
+        /* 页脚 */
+        .footer {
+            padding: 60px 48px;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-tertiary);
+        }
+        
+        /* 响应式 */
+        @media (max-width: 1024px) {
+            .film-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .collection-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .analysis-item-image {
+                width: 240px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav {
+                padding: 0 24px;
+            }
+            
+            .section {
+                padding: 60px 24px;
+            }
+            
+            .film-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .collection-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .analysis-item {
+                flex-direction: column;
+            }
+            
+            .analysis-item-image {
+                width: 100%;
+                aspect-ratio: 16/9;
+            }
+            
+            .analysis-item-content {
+                padding: 24px;
+            }
+            
+            .section-title-row {
+                gap: 4px;
+            }
+            
+            .section-title-cn {
+                font-size: 20px;
+            }
+            
+            .section-title-en {
+                font-size: 12px;
+            }
+            
+            .section-subtitle {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航 -->
+    <nav class="nav">
+        <a href="index.html" class="nav-logo">CINEPHILE</a>
+        <a href="#" class="nav-search-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="M21 21l-4.35-4.35"/>
+            </svg>
+        </a>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="hero-bg" id="heroBg" style="background-image: url('images/oppenheimer_hero.jpg');"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <a href="oppenheimer-detail.html" class="hero-title-wrapper" id="heroLink">
+                <div class="hero-title-row">
+                    <h1 class="hero-title-cn" id="heroTitleCn">奥本海默</h1>
+                    <span class="hero-title-en" id="heroTitleEn">Oppenheimer</span>
+                </div>
+            </a>
+        </div>
+        <div class="hero-scroll" onclick="document.querySelector('.section').scrollIntoView({behavior: 'smooth'})">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+        </div>
+    </header>
+
+    <!-- 本周精选 -->
+    <section class="section">
+        <div class="section-header">
+            <div class="section-title-row">
+                <h2 class="section-title-cn">本周精选</h2>
+                <span class="section-title-en">Weekly Picks</span>
+            </div>
+            <p class="section-subtitle">编辑精选的本周最佳影片，涵盖从独立制作到商业大片的多元选择。</p>
+        </div>
+        <div class="film-grid">
+            <a href="film-detail.html" class="film-card">
+                <div class="film-poster">
+                    <img src="images/past_lives.jpg" alt="过往人生">
+                </div>
+                <div class="film-info">
+                    <h3 class="film-title">过往人生</h3>
+                    <p class="film-meta">Past Lives · 席琳·宋 · 2023</p>
+                    <div class="film-tags">
+                        <span class="film-tag">爱情</span>
+                        <span class="film-tag">剧情</span>
+                        <span class="film-tag">A24</span>
+                    </div>
+                </div>
+            </a>
+            <a href="oppenheimer-detail.html" class="film-card">
+                <div class="film-poster">
+                    <img src="images/oppenheimer.jpg" alt="奥本海默">
+                </div>
+                <div class="film-info">
+                    <h3 class="film-title">奥本海默</h3>
+                    <p class="film-meta">Oppenheimer · 克里斯托弗·诺兰 · 2023</p>
+                    <div class="film-tags">
+                        <span class="film-tag">传记</span>
+                        <span class="film-tag">剧情</span>
+                        <span class="film-tag">IMAX</span>
+                    </div>
+                </div>
+            </a>
+            <a href="anatomy-fall-detail.html" class="film-card">
+                <div class="film-poster">
+                    <img src="images/anatomy_fall.jpg" alt="坠落的审判">
+                </div>
+                <div class="film-info">
+                    <h3 class="film-title">坠落的审判</h3>
+                    <p class="film-meta">Anatomy of a Fall · 茹斯汀·特里耶 · 2023</p>
+                    <div class="film-tags">
+                        <span class="film-tag">剧情</span>
+                        <span class="film-tag">悬疑</span>
+                        <span class="film-tag">戛纳</span>
+                    </div>
+                </div>
+            </a>
+            <a href="poor-things-detail.html" class="film-card">
+                <div class="film-poster">
+                    <img src="images/poor_things.jpg" alt="可怜的东西">
+                </div>
+                <div class="film-info">
+                    <h3 class="film-title">可怜的东西</h3>
+                    <p class="film-meta">Poor Things · 欧格斯·兰斯莫斯 · 2023</p>
+                    <div class="film-tags">
+                        <span class="film-tag">科幻</span>
+                        <span class="film-tag">喜剧</span>
+                        <span class="film-tag">艾玛·斯通</span>
+                    </div>
+                </div>
+            </a>
+            <a href="zone-interest-detail.html" class="film-card">
+                <div class="film-poster">
+                    <img src="images/zone_interest.jpg" alt="利益区域">
+                </div>
+                <div class="film-info">
+                    <h3 class="film-title">利益区域</h3>
+                    <p class="film-meta">The Zone of Interest · 乔纳森·格雷泽 · 2023</p>
+                    <div class="film-tags">
+                        <span class="film-tag">剧情</span>
+                        <span class="film-tag">历史</span>
+                        <span class="film-tag">戛纳</span>
+                    </div>
+                </div>
+            </a>
+            <a href="all-strangers-detail.html" class="film-card">
+                <div class="film-poster">
+                    <img src="images/all_strangers.jpg" alt="都是陌生人">
+                </div>
+                <div class="film-info">
+                    <h3 class="film-title">都是陌生人</h3>
+                    <p class="film-meta">All of Us Strangers · 安德鲁·海格 · 2023</p>
+                    <div class="film-tags">
+                        <span class="film-tag">剧情</span>
+                        <span class="film-tag">奇幻</span>
+                        <span class="film-tag">A24</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- 深度解析 -->
+    <section class="section">
+        <div class="section-header">
+            <div class="section-title-row">
+                <h2 class="section-title-cn">深度解析</h2>
+                <span class="section-title-en">Deep Analysis</span>
+            </div>
+            <p class="section-subtitle">深入电影艺术的肌理，探索导演风格、美学流派与影像语言的奥秘。</p>
+        </div>
+        <div class="analysis-list">
+            <a href="analysis-detail.html" class="analysis-item">
+                <div class="analysis-item-image">
+                    <img src="images/interstellar.jpg" alt="诺兰与科幻电影">
+                </div>
+                <div class="analysis-item-content">
+                    <span class="analysis-item-category">导演研究</span>
+                    <h3 class="analysis-item-title">诺兰与科幻电影的语言革命</h3>
+                    <p class="analysis-item-excerpt">从《2001 太空漫游》到《星际穿越》，从《银翼杀手》到《沙丘》，科幻电影的视觉语言经历了怎样的演变？库布里克如何用影像构建未知，而诺兰又如何用实拍挑战 CGI 的边界？</p>
+                    <span class="analysis-item-link">
+                        阅读全文
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </span>
+                </div>
+            </a>
+            <a href="a24-aesthetic.html" class="analysis-item">
+                <div class="analysis-item-image">
+                    <img src="images/past_lives.jpg" alt="A24 美学">
+                </div>
+                <div class="analysis-item-content">
+                    <span class="analysis-item-category">美学解码</span>
+                    <h3 class="analysis-item-title">A24 美学 decoded</h3>
+                    <p class="analysis-item-excerpt">从《遗传厄运》到《瞬息全宇宙》，A24 如何用独特的视觉语言定义新一代恐怖与奇幻？探索这家独立制片厂如何以作者驱动的创作理念，重塑好莱坞的类型电影美学。</p>
+                    <span class="analysis-item-link">
+                        阅读全文
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </span>
+                </div>
+            </a>
+            <a href="imax-70mm-analysis.html" class="analysis-item">
+                <div class="analysis-item-image">
+                    <img src="images/oppenheimer_hero.jpg" alt="IMAX 70mm">
+                </div>
+                <div class="analysis-item-content">
+                    <span class="analysis-item-category">技术解析</span>
+                    <h3 class="analysis-item-title">IMAX 70mm 的电影魔法</h3>
+                    <p class="analysis-item-excerpt">为什么诺兰坚持用 IMAX 70mm 胶片拍摄？这种近乎失传的格式如何重塑大银幕体验？从《星际穿越》到《奥本海默》，探索胶片电影的极致魅力。</p>
+                    <span class="analysis-item-link">
+                        阅读全文
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- 专题策划 -->
+    <section class="section">
+        <div class="section-header">
+            <div class="section-title-row">
+                <h2 class="section-title-cn">专题策划</h2>
+                <span class="section-title-en">Curated Screening</span>
+            </div>
+            <p class="section-subtitle">围绕特定主题、导演或流派，curated 的观影清单与深度导读。</p>
+        </div>
+        <div class="collection-grid">
+            <a href="collection-detail.html" class="collection-item">
+                <div class="collection-item-poster">
+                    <img src="images/french_new_wave.jpg" alt="法国新浪潮">
+                    <div class="collection-item-info">
+                        <span class="collection-item-tag">新浪潮 50 周年</span>
+                        <h3 class="collection-item-title">法国新浪潮</h3>
+                        <p class="collection-item-desc">特吕弗、戈达尔、侯麦——一群影评人如何颠覆电影语言，创造永恒的美学革命。</p>
+                    </div>
+                </div>
+            </a>
+            <a href="black-white-collection.html" class="collection-item">
+                <div class="collection-item-poster">
+                    <img src="images/metropolis_bw.jpg" alt="黑白影像的诗意">
+                    <div class="collection-item-info">
+                        <span class="collection-item-tag">光影百年</span>
+                        <h3 class="collection-item-title">黑白影像的诗意</h3>
+                        <p class="collection-item-desc">从《大都会》到《艺术家》，黑白电影如何用纯粹的明暗对比，创造超越色彩的情感力量。</p>
+                    </div>
+                </div>
+            </a>
+            <a href="wes-anderson-collection.html" class="collection-item">
+                <div class="collection-item-poster">
+                    <img src="images/inside_llewyn_davis.jpg" alt="韦斯·安德森的对称美学">
+                    <div class="collection-item-info">
+                        <span class="collection-item-tag">作者导演</span>
+                        <h3 class="collection-item-title">韦斯·安德森的对称美学</h3>
+                        <p class="collection-item-desc">从《布达佩斯大饭店》到《小行星城》，探索韦斯·安德森标志性的视觉风格与叙事美学。</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>© 2024 CINEPHILE HUB · 本站仅供学习交流</p>
+    </footer>
+
+    <script>
+        // Hero 轮播
+        const heroMovies = [
+            { 
+                bg: 'images/oppenheimer_hero.jpg',
+                titleCn: '奥本海默',
+                titleEn: 'Oppenheimer',
+                href: 'oppenheimer-detail.html'
+            },
+            { 
+                bg: 'images/dune2_hero.jpg',
+                titleCn: '沙丘 2',
+                titleEn: 'Dune: Part Two',
+                href: 'film-detail.html'
+            },
+            { 
+                bg: 'images/interstellar_hero.jpg',
+                titleCn: '星际穿越',
+                titleEn: 'Interstellar',
+                href: 'film-detail.html'
+            },
+            { 
+                bg: 'images/anatomy_fall.jpg',
+                titleCn: '坠落的审判',
+                titleEn: 'Anatomy of a Fall',
+                href: 'anatomy-fall-detail.html'
+            },
+            { 
+                bg: 'images/past_lives.jpg',
+                titleCn: '过往人生',
+                titleEn: 'Past Lives',
+                href: 'film-detail.html'
+            }
+        ];
+
+        let currentSlide = 0;
+        const heroBg = document.getElementById('heroBg');
+        const heroLink = document.getElementById('heroLink');
+        const heroTitleCn = document.getElementById('heroTitleCn');
+        const heroTitleEn = document.getElementById('heroTitleEn');
+
+        function updateHero() {
+            const movie = heroMovies[currentSlide];
+            heroBg.style.backgroundImage = `url('${movie.bg}')`;
+            heroLink.href = movie.href;
+            heroTitleCn.textContent = movie.titleCn;
+            heroTitleEn.textContent = movie.titleEn;
+        }
+
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % heroMovies.length;
+            updateHero();
+        }, 5000);
+
+        // Hero 视差效果 - Apple 风格
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            if (scrolled < window.innerHeight && heroBg) {
+                heroBg.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+
+        // 滚动动画 - 优化版 IntersectionObserver
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.film-card, .analysis-item, .collection-item').forEach(card => {
+            observer.observe(card);
+        });
+
+        // 图片加载渐入效果 - Apple 风格
+        document.querySelectorAll('.film-card img, .analysis-item-image img, .collection-item-poster img').forEach(img => {
+            if (img.complete) {
+                img.classList.add('loaded');
+            } else {
+                img.addEventListener('load', () => img.classList.add('loaded'));
+            }
+        });
+    </script>
+</body>
+</html>
